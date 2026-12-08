@@ -34,7 +34,8 @@ SERVICE_ENDPOINTS: dict[str, ServiceEndpoint] = {
     "node_normalizer": ServiceEndpoint(
         # The CI hostname returns 404; use production in all environments
         # unless the caller supplies an explicit service override.
-        prod="https://nodenorm.transltr.io/",
+        #prod="https://nodenorm.transltr.io/", # this has been replaced by the Elasticsearch endpoint
+        prod = "https://nodenorm-es.transltr.io/"
     ),
     "node_annotator": ServiceEndpoint(
         prod="https://annotator.transltr.io/",
