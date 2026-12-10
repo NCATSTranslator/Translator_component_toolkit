@@ -33,8 +33,8 @@ SERVICE_ENDPOINTS: dict[str, ServiceEndpoint] = {
         ci="https://name-lookup.ci.transltr.io/",
     ),
     "node_normalizer": ServiceEndpoint(
-        prod="https://nodenorm-es.transltr.io/",
-        ci="https://nodenorm-es.transltr.io/",
+        prod="https://nodenorm.transltr.io/",
+        ci="https://nodenorm.transltr.io/",
     ),
     "node_annotator": ServiceEndpoint(
         prod="https://annotator.transltr.io/",
