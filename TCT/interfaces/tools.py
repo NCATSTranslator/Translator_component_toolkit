@@ -19,6 +19,7 @@ from ..node_normalizer import get_normalized_nodes
 from ..TCT import get_translator_resources as _get_translator_resources
 from ..TCT_neighborhood_finder import neighborhood_finder as tct_neighborhood_finder
 from ..TCT_pathfinder import query_TCT_pathfinder
+from ..Query_ARS import ARS_neighborhood_finder as query_ars_neighborhood_finder
 from ..translator_kpinfo import get_translator_kp_info
 from ..translator_metakg import add_new_API_for_query, add_plover_API, get_KP_metadata
 from ..translator_query import (
@@ -335,6 +336,28 @@ def path_finder(
         resources=resources,
     )
 
+def ARS_neighborhood_finder(
+    json_file: dict[str, Any] | None = None,
+    node: list[str] | None = None,
+    neighbor_categories: list[str] | None = None,
+) -> Any:
+    """Submit uploaded TRAPI JSON to CI ARS and return its merged response.
+
+    Args:
+        json_file: Parsed JSON object from the file uploaded in chat. The query
+            is submitted unchanged, including a path query graph if present.
+        node: Optional CURIE list for building a one-hop query instead.
+        neighbor_categories: Neighbor categories for the one-hop query.
+
+    Returns:
+        The full merged ARS message, with TRAPI data at fields.data.message,
+        or null if ARS has no merged result.
+    """
+    return query_ars_neighborhood_finder(
+        json_file=json_file,
+        node=node,
+        neighbor_categories=neighbor_categories,
+    )
 
 TOOLS: tuple[Callable[..., Any], ...] = (
     get_translator_resources,
@@ -353,6 +376,7 @@ TOOLS: tuple[Callable[..., Any], ...] = (
     trapi_query_endpoint,
     neighborhood_finder,
     path_finder,
+    ARS_neighborhood_finder,
 )
 
 __all__ = [tool.__name__ for tool in TOOLS] + ["TOOLS"]
