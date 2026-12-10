@@ -43,6 +43,7 @@ _READ_ONLY_TOOLS = frozenset(
         "trapi_query_endpoint",
         "neighborhood_finder",
         "path_finder",
+        "ARS_neighborhood_finder",
     }
 )
 

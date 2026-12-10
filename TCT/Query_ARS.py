@@ -7,6 +7,8 @@ from typing import Any
 
 import requests
 
+from .TCT_pathfinder import build_query_graph
+
 
 CI_URL = "https://ars.ci.transltr.io/ars/api"
 BASE_URL = CI_URL
@@ -111,6 +113,27 @@ def format_query_json_forARS_neighborhood(
             "edges": {"e00": edge},
             "nodes": {"n00": subject, "n01": object_node},
         }},
+        "submitter": "TCT",
+    }
+
+def format_query_json_forARS_pathfinder(
+    start_node_id: str,
+    end_node_id: str,
+    start_node_categories: list[str] | None = None,
+    end_node_categories: list[str] | None = None,
+    constraints_path: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Build a pathfinder TRAPI query between two endpoint CURIEs."""
+    if not start_node_id or not end_node_id:
+        raise ValueError("start_node_id and end_node_id must both be provided")
+    return {
+        "message": {"query_graph": build_query_graph(
+            start_node_id=start_node_id,
+            end_node_id=end_node_id,
+            start_node_categories=start_node_categories,
+            end_node_categories=end_node_categories,
+            constraints_path=constraints_path,
+        )},
         "submitter": "TCT",
     }
 
