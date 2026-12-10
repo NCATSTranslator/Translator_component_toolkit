@@ -512,7 +512,6 @@
 
         <span class="c1"># print(f"id_sublist: {id_sublist}")</span>
 
-        <span class="c1"># Query NodeNorm with https://nodenorm.transltr.io/docs#/default/get_normalized_node_handler_get_normalized_nodes_get</span>
         <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">nodenorm_base_url</span> <span class="o">+</span> <span class="s1">'/get_normalized_nodes'</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span>
             <span class="s2">"curies"</span><span class="p">:</span> <span class="n">id_sublist</span><span class="p">,</span>
             <span class="s2">"description"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>   <span class="c1"># Change to True if you want descriptions from any identifiers we know about.</span>
