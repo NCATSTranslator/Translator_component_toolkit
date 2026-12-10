@@ -131,7 +131,12 @@
             <span class="k">return</span> <span class="n">normalized_dict</span><span class="p">[</span><span class="n">query</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">normalized_dict</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">requests</span><span class="o">.</span><span class="n">RequestException</span><span class="p">(</span><span class="s1">'Response from server had error, code '</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">))</span></div>
+        <span class="k">raise</span> <span class="n">requests</span><span class="o">.</span><span class="n">HTTPError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Node Normalizer request failed with status </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"for </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">url</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">response</span><span class="o">=</span><span class="n">response</span><span class="p">,</span>
+            <span class="n">request</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">request</span><span class="p">,</span>
+        <span class="p">)</span></div>
 
 
 
