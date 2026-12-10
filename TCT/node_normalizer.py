@@ -1,7 +1,7 @@
 """
 This is a wrapper around the Node Normalizer API.
 
-API docs: https://nodenorm.transltr.io/docs
+API docs: https://nodenorm-es.transltr.io/
 """
 # reviewed by yjzhang, 2026-08-19
 import urllib.parse

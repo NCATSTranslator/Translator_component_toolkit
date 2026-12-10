@@ -462,7 +462,6 @@ def ID_convert_to_preferred_name_nodeNormalizer(id_list):
 
         # print(f"id_sublist: {id_sublist}")
 
-        # Query NodeNorm with https://nodenorm.transltr.io/docs#/default/get_normalized_node_handler_get_normalized_nodes_get
         response = requests.post(nodenorm_base_url + '/get_normalized_nodes', json={
             "curies": id_sublist,
             "description": False,   # Change to True if you want descriptions from any identifiers we know about.

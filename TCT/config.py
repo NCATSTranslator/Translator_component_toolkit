@@ -33,8 +33,8 @@ SERVICE_ENDPOINTS: dict[str, ServiceEndpoint] = {
         ci="https://name-lookup.ci.transltr.io/",
     ),
     "node_normalizer": ServiceEndpoint(
-        prod="https://nodenorm.transltr.io/",
-        ci="https://nodenorm.transltr.io/",
+        prod="https://nodenorm-es.transltr.io/",
+        ci="https://nodenorm-es.ci.transltr.io/",
     ),
     "node_annotator": ServiceEndpoint(
         prod="https://annotator.transltr.io/",
@@ -51,11 +51,13 @@ SERVICE_ENDPOINTS: dict[str, ServiceEndpoint] = {
     "arax": ServiceEndpoint(
         # ARAX should only be accessed through Shepherd
         prod="https://arax.transltr.io/api/arax/v1.4/query",
-        ci="https://shepherd.ci.transltr.io/arax/query",
-        test="https://shepherd.test.transltr.io/arax/query",
+        #ci="https://shepherd.ci.transltr.io/arax/query",
+        ci = "https://arax.ci.transltr.io/api/arax/v2.0/query",
+        #test="https://shepherd.test.transltr.io/arax/query",
+        test= "https://arax.test.transltr.io/api/arax/v1.4/query"
     ),
     "aragorn": ServiceEndpoint(
-        prod="https://shepherd.prod.transltr.io/aragorn/query",
+        prod="https://shepherd.transltr.io/aragorn/query",
         ci="https://shepherd.ci.transltr.io/aragorn/query",
         test="https://shepherd.test.transltr.io/aragorn/query",
     ),
