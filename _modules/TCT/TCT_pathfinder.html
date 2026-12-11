@@ -130,7 +130,7 @@
                     <span class="c1">#],</span>
                     <span class="s2">"constraints"</span><span class="p">:</span> <span class="p">[</span>
                         <span class="p">{</span>
-                            <span class="s2">"intermediate_categories"</span><span class="p">:</span> <span class="n">constraints_intermediate_category</span>
+                            <span class="s1">'required_intermediate_categories'</span><span class="p">:</span> <span class="n">constraints_intermediate_category</span>
                         <span class="p">}</span>
                 <span class="p">]</span>
                 <span class="p">}</span>
@@ -432,7 +432,6 @@
     <span class="n">query_current</span> <span class="o">=</span> <span class="n">format_pathfinder_query</span><span class="p">(</span><span class="n">node1_id</span><span class="p">,</span> <span class="n">node1_category</span><span class="p">,</span> <span class="n">node2_id</span><span class="p">,</span> <span class="n">node2_category</span><span class="p">)</span>
     <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">aragorn_endpoint</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">query_current</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">response</span></div>
-
 
 
 <div class="viewcode-block" id="query_aragorn_pathfinder_with_constraints">
