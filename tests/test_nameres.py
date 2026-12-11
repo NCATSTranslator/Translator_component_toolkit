@@ -61,7 +61,8 @@ def test_nameres_status():
     assert status["status"] == "ok"
     assert status["babel_version"] != ""
     assert status["babel_version_url"] != ""
-    assert status["solr"]["numDocs"] > 425_000_000
+    # before switching to ElasticSearch, this number was 425_000_000 - changing to ElasticSearch made this number smaller.
+    assert status["numDocs"] > 300_000_000
 
 
 def test_nameres_incorrect():

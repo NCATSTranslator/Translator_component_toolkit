@@ -121,7 +121,7 @@ def compare_result_with_expected(result, expected_result):
 def test_status():
     """ Test that the status function returns a success message. """
     result = TCT.node_annotator.status()
-    assert result['success']
+    assert result['status'] == 'running' or result['status'] == 'ok'
 
 
 def test_lookup_curies():

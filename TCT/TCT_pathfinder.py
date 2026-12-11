@@ -365,6 +365,8 @@ def format_pathfinder_query(node1_id:str, node1_category:str, node2_id:str, node
 
 def query_aragorn_pathfinder(node1_id:str, node1_category:str, node2_id:str, node2_category:str) -> str:
     """
+    WARNING: this currently does not work because of the TRAPI 2.0 API.
+
     This queries the ARAGORN Pathfinder API.
 
     Params
@@ -383,9 +385,10 @@ def query_aragorn_pathfinder(node1_id:str, node1_category:str, node2_id:str, nod
     response = requests.post(aragorn_endpoint, json=query_current)
     return response
 
-
 def query_aragorn_pathfinder_with_constraints(node1_id:str, node1_category:str, node2_id:str, node2_category:str, constraints:list) -> str:
     """
+    WARNING: this currently does not work because of the TRAPI 2.0 API.
+
     This queries the ARAGORN Pathfinder API with a list of constraints.
 
     Params

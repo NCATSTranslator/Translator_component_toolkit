@@ -27,11 +27,15 @@ def test_pathfinder_node_resolution_routes_requests(
         environment=environment,
         overrides={"node_normalizer": override} if override else None,
     )
-    base_url = override or "https://nodenorm.transltr.io/"
+    base_url = override or "https://nodenorm-es.transltr.io/"
+    base_ci_url = override or "https://nodenorm-es.ci.transltr.io/"
     calls = []
 
     def fake_request(url, **kwargs):
-        assert url == base_url + "get_normalized_nodes"
+        if environment == 'ci':
+            assert url == base_ci_url + "get_normalized_nodes"
+        else:
+            assert url == base_url + "get_normalized_nodes"
         payload = kwargs["params" if mode == "get" else "json"]
         curie = payload["curie"] if mode == "get" else payload["curies"][0]
         assert payload["conflate"] is False
