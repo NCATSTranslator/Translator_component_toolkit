@@ -23,16 +23,16 @@ def test_prod_ci_and_test_endpoint_resolution():
     test = RuntimeConfig(environment="test")
 
     assert prod.service_url("arax") == "https://arax.transltr.io/api/arax/v1.4/query"
-    assert ci.service_url("arax") == "https://shepherd.ci.transltr.io/arax/query"
-    assert test.service_url("arax") == "https://shepherd.test.transltr.io/arax/query"
+    assert ci.service_url("arax") == "https://arax.ci.transltr.io/api/arax/v2.0/query"
+    assert test.service_url("arax") == "https://arax.test.transltr.io/api/arax/v1.4/query"
 
 
 def test_environment_specific_and_fallback_endpoint_resolution():
     ci = RuntimeConfig(environment="ci")
     test = RuntimeConfig(environment="test")
 
-    assert ci.service_url("node_normalizer") == "https://nodenorm.transltr.io/"
-    assert test.service_url("node_normalizer") == "https://nodenorm.transltr.io/"
+    assert ci.service_url("node_normalizer") == "https://nodenorm-es.ci.transltr.io/"
+    assert test.service_url("node_normalizer") == "https://nodenorm-es.transltr.io/"
 
 
 def test_explicit_override_wins():

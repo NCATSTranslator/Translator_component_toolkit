@@ -95,7 +95,7 @@ def format_query_json_for_pathfinder_with_constraints(subject_ids:str,
                     #],
                     "constraints": [
                         {
-                            "intermediate_categories": constraints_intermediate_category
+                            'required_intermediate_categories': constraints_intermediate_category
                         }
                 ]
                 }
@@ -382,7 +382,6 @@ def query_aragorn_pathfinder(node1_id:str, node1_category:str, node2_id:str, nod
     query_current = format_pathfinder_query(node1_id, node1_category, node2_id, node2_category)
     response = requests.post(aragorn_endpoint, json=query_current)
     return response
-
 
 def query_aragorn_pathfinder_with_constraints(node1_id:str, node1_category:str, node2_id:str, node2_category:str, constraints:list) -> str:
     """

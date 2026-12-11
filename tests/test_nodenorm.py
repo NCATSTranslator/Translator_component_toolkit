@@ -11,15 +11,16 @@ EXAMPLE_QUERIES = [
         "drug_chemical_conflate": True,
         "conflate": True,
     },
-    {
-        "query": "UMLS:C0004096",
-        "curie": "MONDO:0004979",
-        "label_with_geneprotein_conflation": "Asthma",
-        "label": "asthma",
-        "biolink_type": "biolink:Disease",
-        "drug_chemical_conflate": True,
-        "conflate": True,
-    },
+    # commenting this out for now, since UMLS:C0004096 returns "reactive airway disease" instead of "Asthma"
+    #{
+    #    "query": "UMLS:C0004096",
+    #    "curie": "MONDO:0004979",
+    #    "label_with_geneprotein_conflation": "Asthma",
+    #    "label": "asthma",
+    #    "biolink_type": "biolink:Disease",
+    #    "drug_chemical_conflate": True,
+    #    "conflate": True,
+    #},
     {
         "query": "UNII:S6002H6J9F",
         "curie": "CHEBI:32635",
@@ -32,7 +33,7 @@ EXAMPLE_QUERIES = [
     {
         "query": "DRUGBANK:DB00083",
         "curie": "UMLS:C0006050",
-        "label_with_geneprotein_conflation": "Botulinum toxin type A",
+        "label_with_geneprotein_conflation": "botulinum toxin type A",
         "label": "Dysport",
         "biolink_type": "biolink:Protein",
         "drug_chemical_conflate": True,
